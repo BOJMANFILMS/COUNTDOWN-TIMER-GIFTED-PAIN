@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Countdown Timer</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background-color: black;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        font-family: Arial, sans-serif;
+    }
+    #countdown {
+        font-size: clamp(2rem, 8vw, 6rem);
+        font-weight: bold;
+        color: white;
+        text-shadow:
+            0 0 10px orange,
+            0 0 20px orange,
+            0 0 30px orange;
+        letter-spacing: 5px;
+        text-align: center;
+    }
+</style>
+</head>
+<body>
+
+<div id="countdown"></div>
+
+<script>
+    const eventDate = new Date("September 6, 2025 19:00:00").getTime();
+
+    const countdownFunction = setInterval(() => {
+        const now = new Date().getTime();
+        const distance = eventDate - now;
+
+        const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+        const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+        const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+        document.getElementById("countdown").innerHTML =
+            `${days}D ${hours}H ${minutes}M ${seconds}S`;
+
+        if (distance < 0) {
+            clearInterval(countdownFunction);
+            document.getElementById("countdown").innerHTML = "TIME'S UP!";
+        }
+    }, 1000);
+</script>
+
+</body>
+</html>
